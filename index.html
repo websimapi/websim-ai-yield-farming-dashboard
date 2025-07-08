@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Yield Farming Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🚀</span>
+                    AI Yield Farming Dashboard
+                </h1>
+                <div class="wallet-section">
+                    <button id="connectWallet" class="connect-btn">
+                        <span class="icon">🔗</span>
+                        Connect MetaMask
+                    </button>
+                    <div id="walletInfo" class="wallet-info hidden">
+                        <div class="wallet-address" id="walletAddress"></div>
+                        <div class="wallet-balance" id="walletBalance"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Total Portfolio Value</h3>
+                        <p id="totalValue">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <h3>24h Yield Earned</h3>
+                        <p id="dailyYield">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3>Best APY Found</h3>
+                        <p id="bestApy">0.00%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-content">
+                        <h3>AI Recommendations</h3>
+                        <p id="aiRecommendations">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🎯 Top AI-Recommended Opportunities</h2>
+                        <button id="refreshData" class="refresh-btn">
+                            <span class="icon">🔄</span>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div id="loadingSpinner" class="loading">
+                            <div class="spinner"></div>
+                            <p>AI is analyzing yield opportunities...</p>
+                        </div>
+                        <div id="opportunitiesList" class="opportunities-list hidden"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📊 APY Trends</h2>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="apyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🔥 Protocol Performance</h2>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="protocolChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🤖 AI Insights</h2>
+                    </div>
+                    <div class="card-content">
+                        <div id="aiInsights" class="ai-insights">
+                            <div class="insight-placeholder">
+                                <p>Connect your wallet and refresh data to get AI-powered insights!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="transactionModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Execute Transaction</h3>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="transactionDetails"></div>
+                    <div class="modal-actions">
+                        <button id="confirmTransaction" class="confirm-btn">Confirm Transaction</button>
+                        <button id="cancelTransaction" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
